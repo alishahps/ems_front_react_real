@@ -9,6 +9,7 @@ import { fetchEmployees } from './api';
 //import the component to list employees
 import EmployeeTable from './components/EmployeeTable';
 import FrontPage from './components/FrontPage';
+import EmployeeForm from './components/EmployeeForm';
 
 function App() {
   //create useState hooks for setting employee list and loading event and error event
@@ -40,12 +41,16 @@ function App() {
   return (
     <>
       <Navbar/>
-      <FrontPage/>
-      <div className="container my-5">
-        <h1>Employees</h1>
+      {/* <FrontPage/> */}
+      <div className="d-flex">
+        <EmployeeForm/>
+        
+       
         {/* we need to pass data, oneEdit, and onDelete */}
         <EmployeeTable data={data} onEdit={()=>{}} onDelete={()=>{}}/>
-      </div>
+        </div>
+      
+      
     </>
   )
 }
