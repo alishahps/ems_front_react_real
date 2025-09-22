@@ -4,7 +4,7 @@ export default function EmployeeForm({ onSubmit, departments}) {
     const [EmployeeName, setEmployeeName] = useState("");
     const [Designation, setDesignation] = useState("");
     const [DateOfJoining, setDateOfJoining] = useState("");
-    const [Contact, SetContact] = useState("");
+    const [Contact, setContact] = useState("");
     const [IsActive, setIsActive] = useState(true);
     const [DepartmentId, setDepartmentId] = useState("");
 
@@ -51,8 +51,26 @@ return(
                     </div>
 
                     <div className="mb-3">
-                        
+                        <label className="form-label">Contact</label>
+                        <input type="text" className="form-control" value={Contact} onChange={(e) => setContact(e.target.value)} required/>
                     </div>
+
+                    <div className="mb-3">
+                        <label className="form-label">Active</label>
+                        <input type="checkbox" className="form-check-input" checked={IsActive} onChange={(e) => setIsActive(e.target.checked)} required/>
+                    </div>
+
+                    <div className="mb-3">
+                        <label className="form-label">Departments</label>
+                        <select className="form-select" value={DepartmentId} onChange={(e) => setDepartmentId(e.target.value)} required>
+                            <option value="">Select Department</option>
+                            {departments.map((dept)=> (
+                                <option value={dept.DepartmentId} key={dept.DepartmentId}>{dept.DepartmentId}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <button type="submit" className="btn btn-success">Create</button>
                 </form>
             </div>
         </div>

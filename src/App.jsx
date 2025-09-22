@@ -10,7 +10,9 @@ import { fetchEmployees } from './api';
 import EmployeeTable from './components/EmployeeTable';
 import FrontPage from './components/FrontPage';
 import EmployeeForm from './components/EmployeeForm';
-
+import EmployeePage from './components/EmployeePage';
+import DepartmentsPage from './components/DepartmentsPage';
+import { BrowserRouter as Router, Routes, Route} from "react-router-dom";
 function App() {
   //create useState hooks for setting employee list and loading event and error event
   const[data, setEmployees]=useState([]);
@@ -40,16 +42,23 @@ function App() {
   }
   return (
     <>
+    <Router>
       <Navbar/>
       {/* <FrontPage/> */}
-      <div className="d-flex">
-        <EmployeeForm/>
+      <div className="container mt-4">
+      
+        <Routes>
+          <Route path="/" element={<EmployeePage/>} />
+          <Route path="/" element={<EmployeeTable/>} />
+          <Route path="/departments" element={<DepartmentsPage/>} />
+        </Routes>
+        
+        
         
        
-        {/* we need to pass data, oneEdit, and onDelete */}
-        <EmployeeTable data={data} onEdit={()=>{}} onDelete={()=>{}}/>
+       
         </div>
-      
+      </Router>
       
     </>
   )

@@ -45,3 +45,8 @@ export const deleteEmployee=async(id)=>{
     //we are using ` not ' since we are using $ for id, it won't work with ""
     return res.data;
 };
+
+export const fetchDepartments = async ()=>{
+    const res = await api.get("/departments");
+    return res.data;
+}
